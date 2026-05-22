@@ -57,13 +57,17 @@ src/
 │   ├── api/                # REST clients for Open-Meteo
 │   ├── graphql/            # Client-side GraphQL schema + executor
 │   ├── activities/         # Pure scoring functions (no React)
-│   ├── constants.ts        # Magic numbers / URLs / cache TTLs
-│   └── messages.ts         # All user-facing copy (i18n-ready)
+│   ├── constants.ts        # Plain values: URLs, cache TTLs, thresholds
+│   ├── messages.ts         # User-facing copy (no JSX, i18n-ready)
+│   ├── activityDisplay.tsx # UI metadata: ActivityId -> { name, Icon }
+│   └── weatherDisplay.tsx  # UI metadata: WMO code -> { Icon, label, colour }
 ├── types/                  # Domain types — pure interfaces, no runtime
 └── __tests__/              # Jest + React Testing Library suites
 ```
 
 Each layer depends only on layers below it. A component never calls `fetch`. The ranking logic never imports React. This is enforced by file location rather than tooling, but the import graph is acyclic and easy to follow.
+
+The file extension is part of the contract: `.ts` files are guaranteed safe to import from anywhere (no React, no JSX, no icon-library baggage), while `.tsx` files carry UI dependencies. That is why `constants.ts` holds plain values but `activityDisplay.tsx` — which maps activity IDs to lucide icon components — lives separately. Otherwise the pure API tests would drag the icon library into their runtime.
 
 ### Client-side GraphQL abstraction
 
@@ -95,6 +99,7 @@ Two ErrorBoundary wrappers in [`TravelPlanner.tsx`](src/components/TravelPlanner
 | Data fetching | TanStack Query v5 | Caching, retries, request de-duplication, native suspense story |
 | GraphQL | `graphql` + `graphql-tag`, custom client | Demonstrates schema-first thinking without dragging in a fake server |
 | Styling | Tailwind v4 | Co-located styles, responsive utilities, no runtime cost |
+| Icons | `lucide-react` | Tree-shaken per icon (~10 KB gzipped total), consistent stroke weight, cohesive visual language across UI chrome, weather codes, and activities — replaces emojis which render inconsistently across OSes |
 | Testing | Jest 30 + React Testing Library | User-centric assertions, fake timers for debounce, manual `fetch` mocking |
 | Lint / format | ESLint (Next core-web-vitals + TS) | Single command guards the whole repo |
 
@@ -164,7 +169,7 @@ Both happy-path and sad-path scenarios are exercised. Hooks are tested in isolat
 | No global state library | Less ceremony, but if the app grew to multi-route with shared selections, Zustand or React Context would be the next step |
 | Mocked hooks in component tests | Faster and more focused than spinning up MSW, but doesn't exercise the full query lifecycle. The API layer has its own dedicated tests to compensate |
 | Hand-tuned ranking thresholds | Easy to reason about and test, but not adaptive — a learned model would do better given real user feedback |
-| No dark mode | Tailwind v4 + CSS variables would make it trivial; left out to keep visual scope tight |
+| Light theme only | `color-scheme: light` is set on `<html>` so the browser also uses light UA defaults; dark mode would be a Tailwind v4 + CSS-variable swap but was left out to keep visual scope tight |
 | No service worker / offline cache | TanStack Query handles in-memory caching; offline-first was not requested |
 | English-only copy | The new `messages.ts` makes localisation a swap-the-file change, but no `next-intl` integration was added |
 
@@ -209,8 +214,10 @@ Both happy-path and sad-path scenarios are exercised. Hooks are tested in isolat
 │   │   ├── useCitySearch.ts           # TanStack Query + GraphQL + debounce
 │   │   └── useForecast.ts             # TanStack Query + GraphQL
 │   ├── lib/
-│   │   ├── constants.ts               # URLs, defaults, thresholds
+│   │   ├── constants.ts               # URLs, defaults, thresholds (plain values)
 │   │   ├── messages.ts                # User-facing copy (i18n-ready)
+│   │   ├── activityDisplay.tsx        # ActivityId -> { name, Icon }  (UI metadata)
+│   │   ├── weatherDisplay.tsx         # WMO code  -> { Icon, label, colour }
 │   │   ├── api/{geocoding,weather}.ts # REST clients
 │   │   ├── graphql/{schema,resolvers,client}.ts
 │   │   └── activities/ranking.ts      # Pure scoring functions

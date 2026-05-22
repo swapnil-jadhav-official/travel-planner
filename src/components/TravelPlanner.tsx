@@ -1,0 +1,91 @@
+'use client';
+
+import { useState } from 'react';
+import CitySearch from './CitySearch';
+import ForecastCard from './ForecastCard';
+import ActivityList from './ActivityList';
+import ErrorBoundary from './ErrorBoundary';
+import { ForecastSkeleton, ActivitySkeleton } from './SkeletonLoader';
+import { useForecast } from '@/hooks/useForecast';
+import { rankActivities } from '@/lib/activities/ranking';
+import type { City } from '@/types/city';
+
+function ForecastSection({ city }: { city: City }) {
+  const { data: forecast, isLoading, isError, error } = useForecast(city);
+
+  if (isLoading) {
+    return (
+      <div className="mt-8 space-y-8">
+        <ForecastSkeleton />
+        <ActivitySkeleton />
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div
+        role="alert"
+        className="mt-8 rounded-xl border border-red-200 bg-red-50 p-6 text-center"
+      >
+        <p className="font-semibold text-red-700">Failed to load forecast</p>
+        <p className="mt-1 text-sm text-red-500">
+          {error instanceof Error ? error.message : 'Please try again.'}
+        </p>
+      </div>
+    );
+  }
+
+  if (!forecast) return null;
+
+  const today = forecast.daily[0];
+  const rankedActivities = rankActivities(today);
+
+  return (
+    <div className="mt-8 space-y-8">
+      <section aria-labelledby="forecast-heading">
+        <h2
+          id="forecast-heading"
+          className="mb-4 text-lg font-semibold text-gray-800"
+        >
+          7-Day Forecast
+          <span className="ml-2 text-sm font-normal text-gray-400">
+            {city.name}, {city.country}
+          </span>
+        </h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          {forecast.daily.map((day, index) => (
+            <ForecastCard key={day.date} forecast={day} isToday={index === 0} />
+          ))}
+        </div>
+      </section>
+
+      <ActivityList activities={rankedActivities} date={today.date} />
+    </div>
+  );
+}
+
+export default function TravelPlanner() {
+  const [selectedCity, setSelectedCity] = useState<City | null>(null);
+
+  return (
+    <div>
+      <ErrorBoundary>
+        <CitySearch onCitySelect={setSelectedCity} />
+      </ErrorBoundary>
+
+      {selectedCity && (
+        <ErrorBoundary>
+          <ForecastSection city={selectedCity} />
+        </ErrorBoundary>
+      )}
+
+      {!selectedCity && (
+        <div className="mt-16 text-center text-gray-400">
+          <span className="text-5xl">🌍</span>
+          <p className="mt-4 text-lg">Start by searching for a city above</p>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,26 +1,19 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Light-only theme.
+ * Dark mode is intentionally out of scope (see README - Trade-offs).
+ * color-scheme: light on <html> tells the browser to use light UA
+ * defaults for scrollbars, form controls, etc., even when the user's
+ * OS is set to dark mode.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f9fafb; /* gray-50 */
+  color: #111827;            /* gray-900 */
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }

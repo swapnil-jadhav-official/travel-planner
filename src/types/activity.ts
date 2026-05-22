@@ -6,5 +6,5 @@ export interface Activity {
   emoji: string;
   score: number;       // 0–100, computed from weather conditions
   reason: string;      // human-readable explanation e.g. "Great — cold and snowy"
-  suitable: boolean;   // true if score >= 50
+  suitable: boolean;   // true if score >= SCORE_THRESHOLD.recommended
 }

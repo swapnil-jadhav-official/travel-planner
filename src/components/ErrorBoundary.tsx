@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { MESSAGES } from '@/lib/messages';
 
 interface Props {
   children: React.ReactNode;
@@ -36,15 +37,17 @@ class ErrorBoundary extends React.Component<Props, State> {
           className="flex flex-col items-center justify-center gap-4 rounded-xl border border-red-200 bg-red-50 p-8 text-center"
         >
           <span className="text-4xl">⚠️</span>
-          <p className="text-lg font-semibold text-red-700">Something went wrong</p>
+          <p className="text-lg font-semibold text-red-700">
+            {MESSAGES.errors.boundaryTitle}
+          </p>
           <p className="text-sm text-red-500">
-            {this.state.error?.message ?? 'An unexpected error occurred.'}
+            {this.state.error?.message ?? MESSAGES.errors.boundaryFallback}
           </p>
           <button
             onClick={() => this.setState({ hasError: false, error: undefined })}
             className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
           >
-            Try again
+            {MESSAGES.errors.tryAgain}
           </button>
         </div>
       );

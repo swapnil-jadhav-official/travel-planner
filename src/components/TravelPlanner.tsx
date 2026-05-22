@@ -8,6 +8,8 @@ import ErrorBoundary from './ErrorBoundary';
 import { ForecastSkeleton, ActivitySkeleton } from './SkeletonLoader';
 import { useForecast } from '@/hooks/useForecast';
 import { rankActivities } from '@/lib/activities/ranking';
+import { MESSAGES } from '@/lib/messages';
+import { FORECAST_DAYS } from '@/lib/constants';
 import type { City } from '@/types/city';
 
 function ForecastSection({ city }: { city: City }) {
@@ -28,9 +30,11 @@ function ForecastSection({ city }: { city: City }) {
         role="alert"
         className="mt-8 rounded-xl border border-red-200 bg-red-50 p-6 text-center"
       >
-        <p className="font-semibold text-red-700">Failed to load forecast</p>
+        <p className="font-semibold text-red-700">
+          {MESSAGES.forecast.loadErrorTitle}
+        </p>
         <p className="mt-1 text-sm text-red-500">
-          {error instanceof Error ? error.message : 'Please try again.'}
+          {error instanceof Error ? error.message : MESSAGES.forecast.loadErrorFallback}
         </p>
       </div>
     );
@@ -48,7 +52,7 @@ function ForecastSection({ city }: { city: City }) {
           id="forecast-heading"
           className="mb-4 text-lg font-semibold text-gray-800"
         >
-          7-Day Forecast
+          {MESSAGES.forecast.heading(FORECAST_DAYS)}
           <span className="ml-2 text-sm font-normal text-gray-400">
             {city.name}, {city.country}
           </span>
@@ -83,7 +87,7 @@ export default function TravelPlanner() {
       {!selectedCity && (
         <div className="mt-16 text-center text-gray-400">
           <span className="text-5xl">🌍</span>
-          <p className="mt-4 text-lg">Start by searching for a city above</p>
+          <p className="mt-4 text-lg">{MESSAGES.app.placeholderEmpty}</p>
         </div>
       )}
     </div>

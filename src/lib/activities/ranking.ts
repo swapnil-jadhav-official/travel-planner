@@ -1,5 +1,6 @@
 import type { DailyForecast } from '@/types/weather';
 import type { Activity, ActivityId } from '@/types/activity';
+import { SCORE_THRESHOLD } from '@/lib/constants';
 
 // WMO weather code helpers
 // 0 = clear, 1-3 = partly cloudy, 45-48 = fog
@@ -146,7 +147,7 @@ export function rankActivities(day: DailyForecast): Activity[] {
         ...ACTIVITY_META[id],
         score,
         reason,
-        suitable: score >= 50,
+        suitable: score >= SCORE_THRESHOLD.recommended,
       };
     })
     .sort((a, b) => b.score - a.score);

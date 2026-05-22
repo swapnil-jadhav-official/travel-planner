@@ -1,6 +1,7 @@
 'use client';
 
 import type { DailyForecast } from '@/types/weather';
+import { MESSAGES } from '@/lib/messages';
 
 const WEATHER_LABELS: Record<number, { emoji: string; label: string }> = {
   0: { emoji: '☀️', label: 'Clear sky' },
@@ -64,7 +65,7 @@ export default function ForecastCard({ forecast, isToday = false }: ForecastCard
       }`}
     >
       <div className="text-xs font-semibold uppercase tracking-wide text-gray-500">
-        {isToday ? 'Today' : day}
+        {isToday ? MESSAGES.forecast.today : day}
       </div>
       <div className="text-xs text-gray-400">{date}</div>
 

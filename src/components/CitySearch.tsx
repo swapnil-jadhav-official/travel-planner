@@ -2,6 +2,8 @@
 
 import { useState, useRef, useCallback, useId } from 'react';
 import { useCitySearch } from '@/hooks/useCitySearch';
+import { MESSAGES } from '@/lib/messages';
+import { MIN_SEARCH_LENGTH } from '@/lib/constants';
 import type { City } from '@/types/city';
 
 interface CitySearchProps {
@@ -58,7 +60,7 @@ export default function CitySearch({ onCitySelect }: CitySearchProps) {
     }
   };
 
-  const showDropdown = isOpen && inputValue.trim().length >= 2;
+  const showDropdown = isOpen && inputValue.trim().length >= MIN_SEARCH_LENGTH;
   const showEmpty = showDropdown && !isLoading && !isError && cities.length === 0;
 
   return (
@@ -67,7 +69,7 @@ export default function CitySearch({ onCitySelect }: CitySearchProps) {
         htmlFor="city-search"
         className="mb-2 block text-sm font-medium text-gray-700"
       >
-        Search for a city
+        {MESSAGES.search.label}
       </label>
 
       <div className="relative">
@@ -91,7 +93,7 @@ export default function CitySearch({ onCitySelect }: CitySearchProps) {
           onKeyDown={handleKeyDown}
           onFocus={() => setIsOpen(true)}
           onBlur={() => setTimeout(() => setIsOpen(false), 150)}
-          placeholder="e.g. London, Paris, Tokyo..."
+          placeholder={MESSAGES.search.placeholder}
           className="w-full rounded-xl border border-gray-300 bg-white py-3 pl-10 pr-4 text-gray-900 shadow-sm transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 placeholder:text-gray-400"
         />
         {isLoading && (
@@ -105,18 +107,18 @@ export default function CitySearch({ onCitySelect }: CitySearchProps) {
         <ul
           id={listboxId}
           role="listbox"
-          aria-label="City suggestions"
+          aria-label={MESSAGES.search.suggestionsAriaLabel}
           className="absolute z-50 mt-1 w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg"
         >
           {isError && (
             <li className="px-4 py-3 text-sm text-red-500" role="alert">
-              Failed to load cities. Please try again.
+              {MESSAGES.search.loadError}
             </li>
           )}
 
           {showEmpty && (
             <li className="px-4 py-3 text-sm text-gray-500">
-              No cities found for &quot;{inputValue}&quot;
+              {MESSAGES.search.noResults(inputValue)}
             </li>
           )}
 

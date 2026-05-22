@@ -34,3 +34,11 @@ export const STALE_TIME = {
 export const DEBOUNCE_DELAY = 300; // ms
 
 export const MIN_SEARCH_LENGTH = 2;
+
+// Score thresholds used by the ranking + UI to classify suitability.
+export const SCORE_THRESHOLD = {
+  recommended: 50, // suitable=true, "Recommended" badge, yellow bar
+  excellent: 70,   // green badge + bar
+} as const;
+
+export const FORECAST_DAYS = 7;

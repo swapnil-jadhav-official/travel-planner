@@ -1,5 +1,7 @@
 'use client';
 
+import { MESSAGES } from '@/lib/messages';
+
 interface SkeletonProps {
   className?: string;
 }
@@ -15,7 +17,7 @@ function Skeleton({ className = '' }: SkeletonProps) {
 
 export function ForecastSkeleton() {
   return (
-    <div aria-label="Loading forecast" className="space-y-4">
+    <div aria-label={MESSAGES.forecast.loadingAriaLabel} className="space-y-4">
       <Skeleton className="h-6 w-40" />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
         {Array.from({ length: 7 }).map((_, i) => (
@@ -33,7 +35,7 @@ export function ForecastSkeleton() {
 
 export function ActivitySkeleton() {
   return (
-    <div aria-label="Loading activities" className="space-y-3">
+    <div aria-label={MESSAGES.activities.loadingAriaLabel} className="space-y-3">
       <Skeleton className="h-6 w-48" />
       {Array.from({ length: 4 }).map((_, i) => (
         <div key={i} className="flex items-center gap-3 rounded-xl border border-gray-100 p-4">

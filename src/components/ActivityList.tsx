@@ -1,12 +1,14 @@
 'use client';
 
 import type { Activity } from '@/types/activity';
+import { SCORE_THRESHOLD } from '@/lib/constants';
+import { MESSAGES } from '@/lib/messages';
 
 function ScoreBadge({ score }: { score: number }) {
   const colour =
-    score >= 70
+    score >= SCORE_THRESHOLD.excellent
       ? 'bg-green-100 text-green-700'
-      : score >= 50
+      : score >= SCORE_THRESHOLD.recommended
         ? 'bg-yellow-100 text-yellow-700'
         : 'bg-red-100 text-red-600';
 
@@ -19,7 +21,11 @@ function ScoreBadge({ score }: { score: number }) {
 
 function ScoreBar({ score }: { score: number }) {
   const colour =
-    score >= 70 ? 'bg-green-500' : score >= 50 ? 'bg-yellow-400' : 'bg-red-400';
+    score >= SCORE_THRESHOLD.excellent
+      ? 'bg-green-500'
+      : score >= SCORE_THRESHOLD.recommended
+        ? 'bg-yellow-400'
+        : 'bg-red-400';
 
   return (
     <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
@@ -50,13 +56,13 @@ export default function ActivityList({ activities, date }: ActivityListProps) {
         id="activity-heading"
         className="mb-4 text-lg font-semibold text-gray-800"
       >
-        Activity Recommendations
+        {MESSAGES.activities.heading}
         <span className="ml-2 text-sm font-normal text-gray-400">
-          for {formattedDate}
+          {MESSAGES.activities.forDatePrefix} {formattedDate}
         </span>
       </h2>
 
-      <ol className="space-y-3" aria-label="Activities ranked by suitability">
+      <ol className="space-y-3" aria-label={MESSAGES.activities.listAriaLabel}>
         {activities.map((activity, index) => (
           <li
             key={activity.id}
@@ -75,7 +81,7 @@ export default function ActivityList({ activities, date }: ActivityListProps) {
                 <span className="font-semibold text-gray-900">{activity.name}</span>
                 {activity.suitable && (
                   <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
-                    Recommended
+                    {MESSAGES.activities.recommendedBadge}
                   </span>
                 )}
               </div>

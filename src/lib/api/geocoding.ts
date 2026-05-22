@@ -6,7 +6,7 @@ import {
 
 export async function searchCities(
   query: string,
-  count = GEOCODING_DEFAULTS.count,
+  count: number = GEOCODING_DEFAULTS.count,
 ): Promise<City[]> {
   if (!query.trim()) return [];
 

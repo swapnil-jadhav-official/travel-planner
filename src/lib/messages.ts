@@ -11,7 +11,7 @@ export const MESSAGES = {
     title: 'Travel Planner',
     description:
       'Search cities, view weather forecasts and get ranked activity recommendations.',
-    heading: '✈️ Travel Planner',
+    heading: 'Travel Planner',
     subtitle:
       'Search any city to see its 7-day forecast and ranked activity suggestions.',
     placeholderEmpty: 'Start by searching for a city above',

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef, useCallback, useId } from 'react';
+import { Search, Loader2 } from 'lucide-react';
 import { useCitySearch } from '@/hooks/useCitySearch';
 import { MESSAGES } from '@/lib/messages';
 import { MIN_SEARCH_LENGTH } from '@/lib/constants';
@@ -74,7 +75,7 @@ export default function CitySearch({ onCitySelect }: CitySearchProps) {
 
       <div className="relative">
         <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-gray-400">
-          🔍
+          <Search className="h-4 w-4" aria-hidden="true" />
         </span>
         <input
           ref={inputRef}
@@ -98,7 +99,7 @@ export default function CitySearch({ onCitySelect }: CitySearchProps) {
         />
         {isLoading && (
           <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center">
-            <span className="h-4 w-4 animate-spin rounded-full border-2 border-blue-500 border-t-transparent" />
+            <Loader2 className="h-4 w-4 animate-spin text-blue-500" aria-label="Loading" role="status" />
           </span>
         )}
       </div>

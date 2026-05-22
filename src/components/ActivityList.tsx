@@ -3,6 +3,7 @@
 import type { Activity } from '@/types/activity';
 import { SCORE_THRESHOLD } from '@/lib/constants';
 import { MESSAGES } from '@/lib/messages';
+import { ACTIVITY_DISPLAY } from '@/lib/activityDisplay';
 
 function ScoreBadge({ score }: { score: number }) {
   const colour =
@@ -63,35 +64,38 @@ export default function ActivityList({ activities, date }: ActivityListProps) {
       </h2>
 
       <ol className="space-y-3" aria-label={MESSAGES.activities.listAriaLabel}>
-        {activities.map((activity, index) => (
-          <li
-            key={activity.id}
-            className="flex items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm"
-          >
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-bold text-gray-500">
-              {index + 1}
-            </span>
+        {activities.map((activity, index) => {
+          const { name, Icon } = ACTIVITY_DISPLAY[activity.id];
+          return (
+            <li
+              key={activity.id}
+              className="flex items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-bold text-gray-500">
+                {index + 1}
+              </span>
 
-            <span className="text-2xl" role="img" aria-label={activity.name}>
-              {activity.emoji}
-            </span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+                <Icon className="h-5 w-5" aria-label={name} role="img" />
+              </span>
 
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-gray-900">{activity.name}</span>
-                {activity.suitable && (
-                  <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
-                    {MESSAGES.activities.recommendedBadge}
-                  </span>
-                )}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold text-gray-900">{name}</span>
+                  {activity.suitable && (
+                    <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
+                      {MESSAGES.activities.recommendedBadge}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-0.5 text-sm text-gray-500">{activity.reason}</p>
+                <ScoreBar score={activity.score} />
               </div>
-              <p className="mt-0.5 text-sm text-gray-500">{activity.reason}</p>
-              <ScoreBar score={activity.score} />
-            </div>
 
-            <ScoreBadge score={activity.score} />
-          </li>
-        ))}
+              <ScoreBadge score={activity.score} />
+            </li>
+          );
+        })}
       </ol>
     </section>
   );

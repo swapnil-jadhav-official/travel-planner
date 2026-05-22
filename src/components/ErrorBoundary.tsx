@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { AlertTriangle } from 'lucide-react';
 import { MESSAGES } from '@/lib/messages';
 
 interface Props {
@@ -36,7 +37,7 @@ class ErrorBoundary extends React.Component<Props, State> {
           role="alert"
           className="flex flex-col items-center justify-center gap-4 rounded-xl border border-red-200 bg-red-50 p-8 text-center"
         >
-          <span className="text-4xl">⚠️</span>
+          <AlertTriangle className="h-10 w-10 text-red-600" aria-hidden="true" />
           <p className="text-lg font-semibold text-red-700">
             {MESSAGES.errors.boundaryTitle}
           </p>

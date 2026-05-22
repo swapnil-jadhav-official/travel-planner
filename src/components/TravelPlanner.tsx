@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Globe } from 'lucide-react';
 import CitySearch from './CitySearch';
 import ForecastCard from './ForecastCard';
 import ActivityList from './ActivityList';
@@ -85,9 +86,9 @@ export default function TravelPlanner() {
       )}
 
       {!selectedCity && (
-        <div className="mt-16 text-center text-gray-400">
-          <span className="text-5xl">🌍</span>
-          <p className="mt-4 text-lg">{MESSAGES.app.placeholderEmpty}</p>
+        <div className="mt-16 flex flex-col items-center gap-4 text-gray-400">
+          <Globe className="h-14 w-14" aria-hidden="true" />
+          <p className="text-lg">{MESSAGES.app.placeholderEmpty}</p>
         </div>
       )}
     </div>

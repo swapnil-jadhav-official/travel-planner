@@ -124,13 +124,6 @@ const SCORERS: Record<
   'indoor-sightseeing': scoreIndoorSightseeing,
 };
 
-const ACTIVITY_META: Record<ActivityId, { name: string; emoji: string }> = {
-  skiing: { name: 'Skiing', emoji: '⛷️' },
-  surfing: { name: 'Surfing', emoji: '🏄' },
-  'outdoor-sightseeing': { name: 'Outdoor Sightseeing', emoji: '🌿' },
-  'indoor-sightseeing': { name: 'Indoor Sightseeing', emoji: '🏛️' },
-};
-
 export function rankActivities(day: DailyForecast): Activity[] {
   const ids: ActivityId[] = [
     'skiing',
@@ -144,7 +137,6 @@ export function rankActivities(day: DailyForecast): Activity[] {
       const { score, reason } = SCORERS[id](day);
       return {
         id,
-        ...ACTIVITY_META[id],
         score,
         reason,
         suitable: score >= SCORE_THRESHOLD.recommended,

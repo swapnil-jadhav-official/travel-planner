@@ -1,42 +1,9 @@
 'use client';
 
+import { Wind, Droplets, Umbrella } from 'lucide-react';
 import type { DailyForecast } from '@/types/weather';
 import { MESSAGES } from '@/lib/messages';
-
-const WEATHER_LABELS: Record<number, { emoji: string; label: string }> = {
-  0: { emoji: '☀️', label: 'Clear sky' },
-  1: { emoji: '🌤️', label: 'Mainly clear' },
-  2: { emoji: '⛅', label: 'Partly cloudy' },
-  3: { emoji: '☁️', label: 'Overcast' },
-  45: { emoji: '🌫️', label: 'Fog' },
-  48: { emoji: '🌫️', label: 'Icy fog' },
-  51: { emoji: '🌦️', label: 'Light drizzle' },
-  53: { emoji: '🌦️', label: 'Drizzle' },
-  55: { emoji: '🌧️', label: 'Heavy drizzle' },
-  61: { emoji: '🌧️', label: 'Light rain' },
-  63: { emoji: '🌧️', label: 'Rain' },
-  65: { emoji: '🌧️', label: 'Heavy rain' },
-  71: { emoji: '❄️', label: 'Light snow' },
-  73: { emoji: '❄️', label: 'Snow' },
-  75: { emoji: '❄️', label: 'Heavy snow' },
-  77: { emoji: '🌨️', label: 'Snow grains' },
-  80: { emoji: '🌦️', label: 'Rain showers' },
-  81: { emoji: '🌧️', label: 'Heavy showers' },
-  82: { emoji: '⛈️', label: 'Violent showers' },
-  85: { emoji: '🌨️', label: 'Snow showers' },
-  86: { emoji: '🌨️', label: 'Heavy snow showers' },
-  95: { emoji: '⛈️', label: 'Thunderstorm' },
-  96: { emoji: '⛈️', label: 'Thunderstorm w/ hail' },
-  99: { emoji: '⛈️', label: 'Severe thunderstorm' },
-};
-
-function getWeatherMeta(code: number) {
-  if (WEATHER_LABELS[code]) return WEATHER_LABELS[code];
-  // Fallback for unmapped codes — find nearest lower key
-  const keys = Object.keys(WEATHER_LABELS).map(Number).sort((a, b) => b - a);
-  const match = keys.find((k) => k <= code);
-  return match ? WEATHER_LABELS[match] : { emoji: '🌡️', label: 'Unknown' };
-}
+import { getWeatherMeta } from '@/lib/weatherDisplay';
 
 function formatDate(dateStr: string): { day: string; date: string } {
   const d = new Date(dateStr + 'T00:00:00');
@@ -52,7 +19,7 @@ interface ForecastCardProps {
 }
 
 export default function ForecastCard({ forecast, isToday = false }: ForecastCardProps) {
-  const { emoji, label } = getWeatherMeta(forecast.weatherCode);
+  const { Icon, label, colour } = getWeatherMeta(forecast.weatherCode);
   const { day, date } = formatDate(forecast.date);
 
   return (
@@ -69,9 +36,7 @@ export default function ForecastCard({ forecast, isToday = false }: ForecastCard
       </div>
       <div className="text-xs text-gray-400">{date}</div>
 
-      <span className="text-3xl" role="img" aria-label={label}>
-        {emoji}
-      </span>
+      <Icon className={`h-8 w-8 ${colour}`} aria-label={label} role="img" />
       <div className="text-xs text-gray-500">{label}</div>
 
       <div className="flex items-baseline gap-1">
@@ -84,12 +49,21 @@ export default function ForecastCard({ forecast, isToday = false }: ForecastCard
       </div>
 
       <div className="flex flex-col gap-1 text-xs text-gray-500">
-        <span title="Wind speed">💨 {Math.round(forecast.windSpeedMax)} km/h</span>
+        <span className="flex items-center justify-center gap-1" title="Wind speed">
+          <Wind className="h-3 w-3" aria-hidden="true" />
+          {Math.round(forecast.windSpeedMax)} km/h
+        </span>
         {forecast.precipitationSum > 0 && (
-          <span title="Precipitation">💧 {forecast.precipitationSum.toFixed(1)} mm</span>
+          <span className="flex items-center justify-center gap-1" title="Precipitation">
+            <Droplets className="h-3 w-3 text-sky-500" aria-hidden="true" />
+            {forecast.precipitationSum.toFixed(1)} mm
+          </span>
         )}
         {forecast.precipitationProbabilityMax > 0 && (
-          <span title="Rain probability">🌂 {forecast.precipitationProbabilityMax}%</span>
+          <span className="flex items-center justify-center gap-1" title="Rain probability">
+            <Umbrella className="h-3 w-3 text-sky-600" aria-hidden="true" />
+            {forecast.precipitationProbabilityMax}%
+          </span>
         )}
       </div>
     </article>

@@ -1,19 +1,53 @@
 @import "tailwindcss";
 
-/*
- * Light-only theme.
- * Dark mode is intentionally out of scope (see README - Trade-offs).
- * color-scheme: light on <html> tells the browser to use light UA
- * defaults for scrollbars, form controls, etc., even when the user's
- * OS is set to dark mode.
- */
+:root {
+  --bg-primary: #080808;
+  --bg-secondary: #0f0f0f;
+  --bg-card: #111111;
+  --bg-card-hover: #161616;
+  --border: #1e1e1e;
+  --border-subtle: #141414;
+  --text-primary: #f0f0f0;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+  --accent: #4ade80;
+  --accent-dim: rgba(74, 222, 128, 0.12);
+  --accent-glow: rgba(74, 222, 128, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
 
 html {
-  color-scheme: light;
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background-color: #f9fafb; /* gray-50 */
-  color: #111827;            /* gray-900 */
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+::selection {
+  background: rgba(74, 222, 128, 0.2);
+  color: #4ade80;
+}
+
+*:focus-visible {
+  outline: 1px solid #4ade80;
+  outline-offset: 2px;
 }

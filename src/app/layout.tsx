@@ -1,23 +1,26 @@
 import type { Metadata } from 'next';
-import { Geist } from 'next/font/google';
-import Providers from './providers';
-import { MESSAGES } from '@/lib/messages';
+import { Inter } from 'next/font/google';
 import './globals.css';
 
-const geist = Geist({ subsets: ['latin'], variable: '--font-geist-sans' });
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: MESSAGES.app.title,
-  description: MESSAGES.app.description,
+  title: 'Digital Marketing Agency — Performance. Scale. Results.',
+  description:
+    'Full-service digital marketing agency specialising in performance marketing, e-commerce growth, all-in-one digital marketing, and marketing automation.',
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} h-full`}>
-      <body className="min-h-full bg-gray-50 text-gray-900 font-sans antialiased">
-        <Providers>{children}</Providers>
+    <html lang="en" className={inter.variable}>
+      <body className="min-h-screen" style={{ fontFamily: 'var(--font-inter), system-ui, sans-serif' }}>
+        {children}
       </body>
     </html>
   );
